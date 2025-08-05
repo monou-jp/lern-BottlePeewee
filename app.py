@@ -1,12 +1,23 @@
-# jinja2は便利なので、bottleにjinja2を呼び出す仕組みは準備されています
-from bottle import Bottle, run, jinja2_template as template
+from bottle import Bottle, run, request, jinja2_template as template
 
 app = Bottle()
 
-@app.route('/')
+# methodのGET, POSTを受信するルーティング。DELETEや他のmethodは受付けない
+@app.route('/', method=['GET', 'POST'])
 def index():
-    # 第1引数はテンプレートファイル名、それ以降はテンプレートに引き渡す変数と値の組み合わせ
-    return template('index.html', message="こんにちは、Bottle！")
+    name = ""
+    error = ""
+    # methodがPOSTの場合の分岐
+    if request.method == 'POST':
+        # フォームのname属性が"name"のフィールドの値を受け取る
+        # 日本語で送られてくると文字化けする(対応は後章)
+        name = request.forms.get('name', '').strip()
+        # もし、name属性の値が空文字列ならエラーをせっと
+        if not name:
+            error = "名前を入力してください。"
+
+    # nameとerrorの両方を渡す
+    return template('form.html', name=name, error=error)
 
 if __name__ == '__main__':
     run(app, host='localhost', port=8086, debug=True)

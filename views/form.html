@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>フォーム入力</title>
+</head>
+<body>
+    <form method="post">
+        <input type="text" name="name" placeholder="名前を入力">
+        <button type="submit">送信</button>
+    </form>
+    <!--  Jinja2ではifなどのブロックを作るには{%%}ブラケットを利用する  -->
+    <!--  errorの値がセット荒れていれば  -->
+    {% if error %}
+    <!--  変数の値を展開するには{{}}ブラケットを利用する  -->
+    <p style="color:red;">{{ error }}</p>
+    <!--  ifブロックの終了  -->
+    <!--  ifを含め、ブロックは入れ子構造が可能  -->
+    {% endif %}
+    {% if name %}
+    <p>こんにちは、{{ name }}さん！</p>
+    {% endif %}
+</body>
+</html>
