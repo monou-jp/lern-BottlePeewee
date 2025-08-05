@@ -1,16 +1,12 @@
-from bottle import Bottle, run
+# jinja2は便利なので、bottleにjinja2を呼び出す仕組みは準備されています
+from bottle import Bottle, run, jinja2_template as template
 
 app = Bottle()
 
-#  http://localost:8086/ のアクセスに対応
 @app.route('/')
 def index():
-    return '<h1>トップページ</h1>'
-
-#  http://localost:8086/about のアクセスに対応
-@app.route('/about')
-def about():
-    return '<h1>このサイトについて</h1>'
+    # 第1引数はテンプレートファイル名、それ以降はテンプレートに引き渡す変数と値の組み合わせ
+    return template('index.html', message="こんにちは、Bottle！")
 
 if __name__ == '__main__':
     run(app, host='localhost', port=8086, debug=True)
